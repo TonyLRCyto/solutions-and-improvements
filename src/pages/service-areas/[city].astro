@@ -1,17 +1,27 @@
 ---
 /**
- * City page template. In production builds only cities with indexReady: true are generated.
- * Drafts render in preview builds (always noindex) so the template can be reviewed.
+ * City page template, modeled on the SparkClean service-area pages (2026-12-14).
+ * In production builds only cities with indexReady: true are generated.
+ * Drafts render in preview builds (always noindex) so the pages can be reviewed.
+ *
+ * Content rules (Tony, 2026-12-14):
+ *  - Every page has its own copy, title and description.
+ *  - A real project names the work only: never the address or the people involved.
+ *  - Anything not confirmed is shown as a clearly labeled example, never as a customer story.
+ *  - No neighborhood lists, no links to city permit pages and no permit promises.
+ *  - Photo alt text never names a city.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
-import ProcessSteps from '../../components/ProcessSteps.astro';
+import Photo from '../../components/Photo.astro';
 import ConsultCallout from '../../components/ConsultCallout.astro';
 import { cities, regionBySlug, type City } from '../../data/areas';
-import { featuredServices, commercialService } from '../../data/services';
-import { IS_PREVIEW } from '../../data/site';
-import { breadcrumbSchema } from '../../lib/seo';
+import { featuredServices, commercialService, serviceBySlug, serviceHref } from '../../data/services';
+import { photos } from '../../data/photos';
+import { IS_PREVIEW, company, cta } from '../../data/site';
+import { absolute, breadcrumbSchema } from '../../lib/seo';
+import { SITE_URL } from '../../data/site';
 
 export function getStaticPaths() {
   return cities
@@ -28,71 +38,162 @@ const crumbs = [
   { label: region.name, href: region.path },
   { label: `${city.name}, ${city.state}` },
 ];
+
+const heroPhoto = city.heroPhoto ? photos[city.heroPhoto] : undefined;
+const localPhoto = city.localPhoto ? photos[city.localPhoto] : undefined;
+
+const projects = city.jobs.filter((j) => j.kind === 'project');
+const examples = city.jobs.filter((j) => j.kind === 'example');
+
+const jobService = (slug: string) => {
+  const s = serviceBySlug(slug);
+  return s ? { name: s.name, href: serviceHref(s) } : undefined;
+};
+
+// Nearby cities link to their own page only when that page is built; otherwise they are plain text.
+const built = cities.filter((c) => c.indexReady || IS_PREVIEW);
+const nearby = city.nearby
+  .map((slug) => cities.find((c) => c.slug === slug))
+  .filter((c): c is City => !!c)
+  .map((c) => ({ name: `${c.name}, ${c.state}`, href: built.includes(c) ? c.path : undefined }));
+
+const offered = [...featuredServices, commercialService];
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Construction & Remodeling in ${city.name}, ${stateName}`,
+  description: city.metaDescription,
+  serviceType: 'Residential and commercial construction and remodeling',
+  url: absolute(city.path),
+  provider: { '@id': `${SITE_URL}/#business` },
+  areaServed: { '@type': 'City', name: `${city.name}, ${stateName}` },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: `Construction services in ${city.name}`,
+    itemListElement: offered.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name } })),
+  },
+};
 ---
 <BaseLayout
-  title={`Construction & Remodeling in ${city.name}, ${stateName}`}
-  description={`Remodeling, additions and new construction in ${city.name}, ${stateName} (${city.county}) from Solutions and Improvements. Free consultation with an on-site visit.`}
+  title={city.metaTitle}
+  description={city.metaDescription}
   path={city.path}
   noindex={!city.indexReady}
   draftNote={city.draft ? city.reviewNotes : undefined}
-  schema={[breadcrumbSchema(crumbs.map((c) => ({ label: c.label, href: c.href ?? city.path })))]}
+  schema={[breadcrumbSchema(crumbs.map((c) => ({ label: c.label, href: c.href ?? city.path }))), serviceSchema]}
 >
-  <section class="page-hero">
+  <section class:list={['page-hero', { 'page-hero--split': heroPhoto }]}>
     <div class="container">
-      <Breadcrumbs items={crumbs} />
-      <span class="kicker">{city.county}, {stateName}</span>
-      <h1>Construction &amp; remodeling in {city.name}</h1>
-      <p class="lede">{city.intro}</p>
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <span class="kicker">{city.county}, {stateName}</span>
+        <h1>{city.h1}</h1>
+        <p class="lede">{city.heroLead}</p>
+        <p class="city-note"><Icon name="check" />{city.heroNote}</p>
+        <div class="actions desktop-only">
+          <a class="btn btn--primary btn--lg" href={`${cta.href}#consultation`} data-track="cta_consultation">{cta.longLabel}</a>
+          <a class="btn btn--outline btn--lg" href={company.phoneHref} data-track="phone_click"><Icon name="phone" />Call or text</a>
+        </div>
+      </div>
+      {heroPhoto && (
+        <figure class="photo-figure">
+          <div class="ph"><Photo photo={heroPhoto} priority sizes="(max-width: 832px) calc(100vw - 2.5rem), 45vw" widths={[480, 720, 960, 1280]} /></div>
+          <figcaption>{heroPhoto.caption}</figcaption>
+        </figure>
+      )}
     </div>
   </section>
 
-  <section class="section section--white section--tight" aria-labelledby="local-h">
+  <section class="section section--white section--tight" aria-labelledby="intro-h">
+    <div class="container svc-body">
+      <h2 id="intro-h" class="h-lg">{city.introTitle}</h2>
+      <div class="prose">
+        {city.introParagraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper section--tight" aria-labelledby="local-h">
+    <div class:list={['container', localPhoto ? 'svc-body svc-body--flip' : 'svc-body']}>
+      {localPhoto && (
+        <figure class="photo-figure photo-figure--crop">
+          <div class="ph"><Photo photo={localPhoto} sizes="(max-width: 832px) calc(100vw - 2.5rem), 55vw" widths={[480, 720, 960, 1280]} /></div>
+          <figcaption>{localPhoto.caption}</figcaption>
+        </figure>
+      )}
+      <div>
+        <h2 id="local-h" class="h-lg">{city.localTitle}</h2>
+        <div class="prose mt-1">
+          {city.localParagraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {city.jobs.length > 0 && (
+    <section class="section section--white section--tight" aria-labelledby="jobs-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="jobs-h" class="h-lg">{projects.length > 0 ? `Projects in ${city.name}` : `Example projects in ${city.name}`}</h2>
+          {examples.length > 0 && (
+            <p class="muted mt-1" style="max-width:60ch">
+              {projects.length > 0 ? 'Cards marked “Example” ' : 'These cards '}describe the kind of work we take on in {city.name}. They are examples, not specific customers.
+            </p>
+          )}
+        </div>
+        <ul class="job-cards">
+          {[...projects, ...examples].map((job) => {
+            const svc = jobService(job.service);
+            const photo = job.photo ? photos[job.photo] : undefined;
+            return (
+              <li class="job-card">
+                {photo && <div class="job-card__ph"><Photo photo={photo} sizes="(max-width: 52em) calc(100vw - 2.5rem), 30vw" widths={[480, 720, 960]} /></div>}
+                <span class:list={['job-card__tag', { 'job-card__tag--real': job.kind === 'project' }]}>{job.kind === 'project' ? 'Completed project' : 'Example'}</span>
+                <h3>{job.title}</h3>
+                <dl>
+                  {svc && (<><dt>Service</dt><dd><a href={svc.href}>{svc.name}</a></dd></>)}
+                  <dt>The property</dt><dd>{job.property}</dd>
+                  <dt>What was needed</dt><dd>{job.need}</dd>
+                  <dt>{job.kind === 'project' ? 'What we did' : 'How we would handle it'}</dt><dd>{job.work}</dd>
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--paper section--tight" aria-labelledby="faq-h">
+    <div class="container svc-body">
+      <h2 id="faq-h" class="h-lg">{city.name} questions</h2>
+      <div class="faq">
+        {city.faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white section--tight" aria-labelledby="near-h">
     <div class="container svc-body">
       <div>
-        <span class="kicker">In {city.name}</span>
-        <h2 id="local-h" class="h-lg mt-1">What we do here</h2>
-      </div>
-      <ul class="example-list">
-        {city.localNotes.map((n, i) => <li><span>0{i + 1}</span>{n}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--paper section--tight" aria-labelledby="planning-h">
-    <div class="container svc-body">
-      <div>
-        <span class="kicker">Before work begins</span>
-        <h2 id="planning-h" class="h-lg mt-1">Planning in {city.name}</h2>
+        <h2 id="near-h" class="h-md">Nearby service areas</h2>
+        <ul class="city-buttons mt-1">
+          {nearby.map((n) => n.href ? <li><a href={n.href}>{n.name}<Icon name="arrow" /></a></li> : <li><span>{n.name}</span></li>)}
+        </ul>
+        <p class="muted mt-1">Part of our <a href={region.path}>{region.name}</a> service area.</p>
       </div>
       <div>
-        <p>{city.planning.text}</p>
-        <p class="muted mt-1">{city.planning.preparation}</p>
-        <a class="link-arrow mt-1" href={city.planning.resourceUrl} rel="external">{city.planning.resourceLabel}<Icon name="arrow" /></a>
+        <h2 id="svc-h" class="h-md">Services in {city.name}</h2>
+        <div class="related mt-1">
+          {offered.map((s) => <a class="link-arrow" href={s.path}>{s.name}<Icon name="arrow" /></a>)}
+          <a class="link-arrow" href="/services">All services<Icon name="arrow" /></a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--paper section--tight" aria-labelledby="steps-h">
-    <div class="container">
-      <h2 id="steps-h" class="h-lg" style="margin-bottom:2rem">How projects begin</h2>
-      <ProcessSteps
-        steps={[
-          { title: 'Consultation & site visit', text: `We come out to ${city.name} to see the space and talk it through.` },
-          { title: 'Scope & proposal', text: 'We define the work and discuss estimate terms for your project.' },
-          { title: 'Planning & construction', text: 'Permits, scheduling and the build itself.' },
-        ]}
-      />
-    </div>
-  </section>
-
-  <section class="section section--white section--tight" aria-labelledby="svc-h">
-    <div class="container">
-      <h2 id="svc-h" class="kicker" style="margin-bottom:1rem">Services</h2>
-      <div class="related">
-        {featuredServices.map((s) => <a class="link-arrow" href={s.path}>{s.name}<Icon name="arrow" /></a>)}
-        <a class="link-arrow" href={commercialService.path}>{commercialService.name}<Icon name="arrow" /></a>
-      </div>
-      <p class="muted mt-2">Part of our <a href={region.path}>{region.name}</a> service area.</p>
     </div>
   </section>
 
