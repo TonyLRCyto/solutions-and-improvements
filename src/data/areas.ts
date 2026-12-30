@@ -472,7 +472,7 @@ export const cities: City[] = [
       'Bathrooms from those decades tend to have a tub and shower combination, a single vanity and dated tile. A remodel can bring in a walk-in shower, better storage and brighter light in the same space.',
       'Wood decks of that age often need new boards, posts or railings. Black metal balusters are a popular way to update a railing while keeping the view of the yard.',
     ],
-    localPhoto: 'DECK',
+    localPhoto: 'BMT',
     jobs: [
       {
         kind: 'example',

@@ -14,10 +14,10 @@ import { reviews, reviewSummary } from '../data/reviews';
 import { company, cta } from '../data/site';
 
 const homeReviews = ['amanda', 'robert', 'luke'].map((id) => reviews.find((r) => r.id === id)!);
-const cardPhoto = { 'new-construction': photos.EC, additions: photos.ADD, kitchens: photos.KQ, bathrooms: photos.BS } as const;
+const cardPhoto = { 'new-construction': photos.NHW, additions: photos.ADD2, kitchens: photos.KBI, bathrooms: photos.BBS } as const;
 const order = ['new-construction', 'additions', 'kitchens', 'bathrooms'];
 const mainServices = order.map((slug) => featuredServices.find((s) => s.slug === slug)!);
-const strip = [photos.ADD, photos.KI, photos.BS, photos.K1, photos.BAR];
+const strip = [photos.PORCH2, photos.GDRONE, photos.BDV, photos.FLOOR, photos.ROOF2];
 ---
 <BaseLayout
   title="Solutions and Improvements | Construction & Remodeling in Northwest Indiana & South Chicagoland"

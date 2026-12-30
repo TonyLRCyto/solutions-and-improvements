@@ -4062,3 +4062,13 @@ ul.city-buttons {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Wide support photo under "Typical projects" on service pages: one frame shape whatever the photo. */
+.svc-body > .photo-figure .ph {
+  aspect-ratio: 16 / 9;
+}
+.svc-body > .photo-figure .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

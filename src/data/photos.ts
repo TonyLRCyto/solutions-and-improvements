@@ -28,12 +28,35 @@ import bathDoubleVanity from '../assets/photos/bathroom-double-vanity.jpg';
 import newHomeWrapped from '../assets/photos/new-home-framed-wrapped.jpg';
 import roofTwoStory from '../assets/photos/roof-two-story-stone.jpg';
 import bathBlackShower from '../assets/photos/bathroom-black-frame-shower.jpg';
-import deckBalusters from '../assets/photos/deck-black-balusters.jpg';
 import garageAerial from '../assets/photos/garage-framing-aerial.jpg';
 import crewFraming from '../assets/photos/crew-framing-walls.jpg';
 import secondStoryWrapped from '../assets/photos/addition-second-story-wrapped.jpg';
+import newHomeStreet from '../assets/photos/new-home-street-view.jpg';
+import ownerOnSite from '../assets/photos/owner-gabriel-on-site.jpg';
+import openFloor from '../assets/photos/interior-open-floor.jpg';
+import garageFramingInside from '../assets/photos/garage-framing-inside.jpg';
+import garageFramingRoof from '../assets/photos/garage-framing-roof.jpg';
+import garageFramingDrone from '../assets/photos/garage-framing-drone.jpg';
+import roofShingles from '../assets/photos/roof-new-shingles.jpg';
+import stormTree from '../assets/photos/storm-tree-damage.jpg';
+import garageDriveway from '../assets/photos/garage-new-driveway.jpg';
+import houseDemolition from '../assets/photos/house-demolition.jpg';
+import storefront from '../assets/photos/commercial-storefront.jpg';
+import bathMarble from '../assets/photos/bathroom-marble-tile.jpg';
+import bathDoubleVanityWide from '../assets/photos/bathroom-double-vanity-wide.jpg';
 
-export type PhotoCategory = 'New construction' | 'Additions' | 'Kitchens' | 'Bathrooms' | 'Restoration' | 'Basements' | 'Roofing' | 'In progress';
+export type PhotoCategory =
+  | 'New construction'
+  | 'Additions'
+  | 'Kitchens'
+  | 'Bathrooms'
+  | 'Interiors'
+  | 'Restoration'
+  | 'Basements'
+  | 'Roofing'
+  | 'Concrete'
+  | 'Commercial'
+  | 'In progress';
 
 export interface Photo {
   id: string;
@@ -185,7 +208,7 @@ export const photos = {
     caption: 'Screened porch addition, finished',
     alt: 'Finished screened porch addition with navy siding, white trim and a small wood step, on the back of a ranch house',
     category: 'Additions',
-    inGallery: false,
+    inGallery: true,
   },
   KBI: {
     id: 'KBI',
@@ -193,7 +216,7 @@ export const photos = {
     caption: 'Kitchen remodel',
     alt: 'Kitchen with white cabinets, a white island with a black stone top, pendant lights and light wood floors',
     category: 'Kitchens',
-    inGallery: false,
+    inGallery: true,
   },
   BDV: {
     id: 'BDV',
@@ -201,7 +224,7 @@ export const photos = {
     caption: 'Bathroom remodel',
     alt: 'Bathroom with a gray double vanity, white subway tile and a walk-in tub',
     category: 'Bathrooms',
-    inGallery: false,
+    inGallery: true,
   },
   NHW: {
     id: 'NHW',
@@ -209,7 +232,7 @@ export const photos = {
     caption: 'New home, framed and wrapped',
     alt: 'New single-story home framed and covered in house wrap, behind a temporary construction fence',
     category: 'New construction',
-    inGallery: false,
+    inGallery: true,
   },
   ROOF2: {
     id: 'ROOF2',
@@ -217,7 +240,7 @@ export const photos = {
     caption: 'Roof replacement',
     alt: 'Two-story home with gray siding, a stone front and a new dark shingle roof',
     category: 'Roofing',
-    inGallery: false,
+    inGallery: true,
   },
   BBS: {
     id: 'BBS',
@@ -225,15 +248,7 @@ export const photos = {
     caption: 'Bathroom remodel',
     alt: 'Bathroom with a black-framed glass shower, a black metal vanity and a round mirror',
     category: 'Bathrooms',
-    inGallery: false,
-  },
-  DECK: {
-    id: 'DECK',
-    src: deckBalusters,
-    caption: 'Deck with black balusters',
-    alt: 'Wood deck railing with black metal balusters',
-    category: 'In progress',
-    inGallery: false,
+    inGallery: true,
   },
   GAIR: {
     id: 'GAIR',
@@ -241,7 +256,7 @@ export const photos = {
     caption: 'Detached garage framing, from above',
     alt: 'Aerial view of a detached garage being framed in a back yard',
     category: 'In progress',
-    inGallery: false,
+    inGallery: true,
   },
   CREW: {
     id: 'CREW',
@@ -249,7 +264,7 @@ export const photos = {
     caption: 'Our crew framing walls',
     alt: 'Crew members in hard hats and safety vests measuring lumber inside new wall framing',
     category: 'In progress',
-    inGallery: false,
+    inGallery: true,
   },
   ADD2: {
     id: 'ADD2',
@@ -257,10 +272,122 @@ export const photos = {
     caption: 'Second-story addition, framed and wrapped',
     alt: 'Second story added on top of a brick house, wrapped and ready for siding, with a company yard sign in front',
     category: 'Additions',
+    inGallery: true,
+  },
+  /* 2026-12-30: the rest of the approved 2026-11-24 picks (Tony: use them now, add project details later).
+     Projects 15 (deck) and 16 (garage siding) were dropped. Captions stay factual: no towns or scopes
+     that Solutions has not confirmed. */
+  NHS: {
+    id: 'NHS',
+    src: newHomeStreet,
+    caption: 'New home, framed and wrapped',
+    alt: 'New single-story home with three front gables, covered in house wrap behind a construction fence, with a Solutions and Improvements sign',
+    category: 'New construction',
+    inGallery: true,
+  },
+  OWNER: {
+    id: 'OWNER',
+    src: ownerOnSite,
+    caption: 'Owner Gabriel Lopez on site',
+    alt: 'Owner Gabriel Lopez talking with a homeowner on a new screened porch',
+    category: 'Additions',
+    inGallery: false,
+  },
+  FLOOR: {
+    id: 'FLOOR',
+    src: openFloor,
+    caption: 'Open main floor with new flooring',
+    alt: 'Open main floor with new light wood flooring, white walls and a staircase at the back',
+    category: 'Interiors',
+    inGallery: true,
+  },
+  FRAME: {
+    id: 'FRAME',
+    src: garageFramingInside,
+    caption: 'Detached garage framing',
+    alt: 'Inside a detached garage being framed, with sheathed walls, open roof rafters and a ladder',
+    category: 'In progress',
+    inGallery: false,
+  },
+  FRAME2: {
+    id: 'FRAME2',
+    src: garageFramingRoof,
+    caption: 'Detached garage framing',
+    alt: 'Garage walls and roof rafters framed on a new slab, with sawhorses and lumber on the floor',
+    category: 'In progress',
+    inGallery: true,
+  },
+  GDRONE: {
+    id: 'GDRONE',
+    src: garageFramingDrone,
+    caption: 'Detached garage framing, from above',
+    alt: 'Drone view of a detached garage being framed in a back yard, among neighboring houses',
+    category: 'In progress',
+    inGallery: false,
+  },
+  ROOF: {
+    id: 'ROOF',
+    src: roofShingles,
+    caption: 'New shingle roof',
+    alt: 'New gray architectural shingles on a sloped roof',
+    category: 'Roofing',
+    inGallery: false,
+  },
+  STORM: {
+    id: 'STORM',
+    src: stormTree,
+    caption: 'Storm damage: a tree down on a house',
+    alt: 'Large tree fallen onto the roof of a two-story house after a storm',
+    category: 'Restoration',
+    inGallery: false,
+  },
+  CONC: {
+    id: 'CONC',
+    src: garageDriveway,
+    caption: 'Detached garage and new concrete driveway',
+    alt: 'Detached garage with tan siding and a white overhead door, behind a new concrete driveway',
+    category: 'Concrete',
+    inGallery: true,
+  },
+  DEMO: {
+    id: 'DEMO',
+    src: houseDemolition,
+    caption: 'House demolition',
+    alt: 'Excavator tearing down a damaged house, with a dump trailer and debris on the lot',
+    category: 'In progress',
+    inGallery: false,
+  },
+  STORE: {
+    id: 'STORE',
+    src: storefront,
+    caption: 'Commercial storefront repair in progress',
+    alt: 'Brick storefront with new black-framed windows, scaffolding and plywood, during repairs',
+    category: 'Commercial',
+    inGallery: true,
+  },
+  BMT: {
+    id: 'BMT',
+    src: bathMarble,
+    caption: 'Bathroom remodel',
+    alt: 'Small bathroom with marble-look shower tile, a window in the shower and a navy vanity',
+    category: 'Bathrooms',
+    inGallery: true,
+  },
+  BDVW: {
+    id: 'BDVW',
+    src: bathDoubleVanityWide,
+    caption: 'Bathroom remodel',
+    alt: 'Gray double vanity with a white top, beside a walk-in tub',
+    category: 'Bathrooms',
     inGallery: false,
   },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
 
-export const galleryPhotos: Photo[] = Object.values(photos).filter((p) => p.inGallery);
+/** Projects gallery, best first. Alternate crops of the same photo are left out. */
+const galleryOrder: PhotoKey[] = [
+  'EC', 'NHS', 'NHW', 'PORCH2', 'ADD', 'ADD2', 'GA', 'CONC', 'KBI', 'KI', 'KQ', 'K1', 'K2',
+  'BBS', 'BDV', 'BS', 'BMT', 'B1', 'FLOOR', 'BAR', 'ROOF2', 'A', 'STORE', 'GAIR', 'FRAME2', 'CREW', 'C',
+];
+export const galleryPhotos: Photo[] = galleryOrder.map((k) => photos[k]);

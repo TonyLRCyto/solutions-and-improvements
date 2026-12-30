@@ -23,7 +23,12 @@ const items = servicesInGroup(group.id);
 // Only real photos of matching work. Most trades have none yet, so most sections are text only.
 const sectionPhoto: Partial<Record<string, PhotoKey>> = {
   'basement-remodeling': 'BAR',
-  framing: 'ADD',
+  'flooring-installation': 'FLOOR',
+  roofing: 'ROOF',
+  framing: 'FRAME',
+  concrete: 'CONC',
+  demolition: 'DEMO',
+  restoration: 'STORM',
 };
 // A review is shown under a trade only when the review itself describes that kind of work.
 const sectionReview: Partial<Record<string, string>> = {

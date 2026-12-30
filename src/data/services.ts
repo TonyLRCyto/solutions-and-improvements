@@ -151,7 +151,7 @@ export const featuredServices: Service[] = [
       'Vanities, tops, fixtures and lighting',
       'Layout changes, accessibility updates and small repairs',
     ],
-    photos: ['BS', 'B1'],
+    photos: ['BBS', 'BDVW'],
     process: baseProcess(
       'We look at the room, the plumbing and what you want to change.',
       'You get a clear scope. Estimate and design terms are discussed for your project.',
@@ -179,7 +179,7 @@ export const featuredServices: Service[] = [
       'Lighting, flooring and finish updates',
       'Layout changes and opening walls where the structure allows',
     ],
-    photos: ['KI', 'KQ'],
+    photos: ['KBI', 'KI'],
     process: baseProcess(
       'We walk the space with you and talk through layout, storage and finishes.',
       'We define the scope. Design renders are available in-house on project-specific terms.',
@@ -207,7 +207,7 @@ export const featuredServices: Service[] = [
       'Foundations, framing and roof tie-ins',
       'Finishing the new space inside and out',
     ],
-    photos: ['ADD', 'Cwide'],
+    photos: ['ADD2', 'ADD'],
     process: baseProcess(
       'We look at the lot, the house and how the new space would connect.',
       'We define the scope. Design and renders can begin after a rendering deposit or signed contract.',
@@ -235,7 +235,7 @@ export const featuredServices: Service[] = [
       'Accessory and outbuildings',
       'Site, foundation and structural work',
     ],
-    photos: ['EC'],
+    photos: ['EC', 'NHS'],
     process: baseProcess(
       'We visit the site and talk through what you want to build.',
       'We define scope and next steps. Design and renders can begin after a rendering deposit or signed contract.',
@@ -266,6 +266,7 @@ export const commercialService: Service = {
     'Code corrections and building repairs',
   ],
   graphic: 'commercial',
+  photos: ['STORE'],
   process: baseProcess(
     'We meet on site to review the building, the schedule you’re working to and access.',
     'You get a defined scope. Estimate terms are discussed for each project.',
@@ -362,7 +363,7 @@ export const secondaryServices: Service[] = [
     intro: 'Roof replacement and repair for homes and commercial buildings, with the flashing and ventilation details done right.',
     summary: 'Roof replacement and repair.',
     examples: ['Full roof replacement', 'Leak and storm repairs', 'Flashing, vents and roof penetrations', 'Gutter coordination'],
-    photos: ['A'],
+    photos: ['ROOF'],
     related: ['siding', 'gutters', 'commercial'],
   }),
   svc({
@@ -460,7 +461,7 @@ export const secondaryServices: Service[] = [
     intro: 'Wall, floor and roof framing for additions, new buildings and structural changes.',
     summary: 'Wall, floor and roof framing.',
     examples: ['Additions and new buildings', 'Wall removal and headers', 'Roof framing', 'Structural repairs'],
-    photos: ['C'],
+    photos: ['FRAME'],
     related: ['additions', 'new-construction', 'foundations'],
   }),
   svc({

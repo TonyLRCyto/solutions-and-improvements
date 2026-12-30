@@ -9,7 +9,7 @@ import { photos } from '../data/photos';
 import { breadcrumbSchema } from '../lib/seo';
 
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Services' }];
-const cardPhoto = { 'new-construction': photos.EC, additions: photos.ADD, kitchens: photos.KQ, bathrooms: photos.BS } as const;
+const cardPhoto = { 'new-construction': photos.NHW, additions: photos.ADD2, kitchens: photos.KBI, bathrooms: photos.BBS } as const;
 const order = ['new-construction', 'additions', 'kitchens', 'bathrooms'];
 const mainServices = order.map((slug) => featuredServices.find((s) => s.slug === slug)!);
 ---
