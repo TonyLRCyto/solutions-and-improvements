@@ -21,6 +21,17 @@ import kitchenIsland from '../assets/photos/kitchen-munster-island.jpg';
 import kitchenQuartz from '../assets/photos/kitchen-munster-quartz.jpg';
 import bathShower from '../assets/photos/bathroom-walk-in-shower.jpg';
 import basementBar from '../assets/photos/basement-bar.jpg';
+import porchFraming from '../assets/photos/addition-screened-porch-framing.jpg';
+import porchFinished from '../assets/photos/addition-screened-porch-finished.jpg';
+import kitchenBlackIsland from '../assets/photos/kitchen-black-island.jpg';
+import bathDoubleVanity from '../assets/photos/bathroom-double-vanity.jpg';
+import newHomeWrapped from '../assets/photos/new-home-framed-wrapped.jpg';
+import roofTwoStory from '../assets/photos/roof-two-story-stone.jpg';
+import bathBlackShower from '../assets/photos/bathroom-black-frame-shower.jpg';
+import deckBalusters from '../assets/photos/deck-black-balusters.jpg';
+import garageAerial from '../assets/photos/garage-framing-aerial.jpg';
+import crewFraming from '../assets/photos/crew-framing-walls.jpg';
+import secondStoryWrapped from '../assets/photos/addition-second-story-wrapped.jpg';
 
 export type PhotoCategory = 'New construction' | 'Additions' | 'Kitchens' | 'Bathrooms' | 'Restoration' | 'Basements' | 'Roofing' | 'In progress';
 
@@ -155,6 +166,97 @@ export const photos = {
     caption: 'Framing in progress',
     alt: 'Wood framing in progress on a building under construction',
     category: 'In progress',
+    inGallery: false,
+  },
+  /* Provisional city-page photos (2026-12-15). Real Solutions jobs from the Showcase folders and the
+     2026-11-24 picks, cropped only. Tony: OK to use for the preview; towns are not confirmed, so captions
+     and alt text never name a city. */
+  PORCH: {
+    id: 'PORCH',
+    src: porchFraming,
+    caption: 'Screened porch addition, framed',
+    alt: 'Owner Gabriel Lopez on site at a framed porch addition with a new gable roof',
+    category: 'Additions',
+    inGallery: false,
+  },
+  PORCH2: {
+    id: 'PORCH2',
+    src: porchFinished,
+    caption: 'Screened porch addition, finished',
+    alt: 'Finished screened porch addition with navy siding, white trim and a small wood step, on the back of a ranch house',
+    category: 'Additions',
+    inGallery: false,
+  },
+  KBI: {
+    id: 'KBI',
+    src: kitchenBlackIsland,
+    caption: 'Kitchen remodel',
+    alt: 'Kitchen with white cabinets, a white island with a black stone top, pendant lights and light wood floors',
+    category: 'Kitchens',
+    inGallery: false,
+  },
+  BDV: {
+    id: 'BDV',
+    src: bathDoubleVanity,
+    caption: 'Bathroom remodel',
+    alt: 'Bathroom with a gray double vanity, white subway tile and a walk-in tub',
+    category: 'Bathrooms',
+    inGallery: false,
+  },
+  NHW: {
+    id: 'NHW',
+    src: newHomeWrapped,
+    caption: 'New home, framed and wrapped',
+    alt: 'New single-story home framed and covered in house wrap, behind a temporary construction fence',
+    category: 'New construction',
+    inGallery: false,
+  },
+  ROOF2: {
+    id: 'ROOF2',
+    src: roofTwoStory,
+    caption: 'Roof replacement',
+    alt: 'Two-story home with gray siding, a stone front and a new dark shingle roof',
+    category: 'Roofing',
+    inGallery: false,
+  },
+  BBS: {
+    id: 'BBS',
+    src: bathBlackShower,
+    caption: 'Bathroom remodel',
+    alt: 'Bathroom with a black-framed glass shower, a black metal vanity and a round mirror',
+    category: 'Bathrooms',
+    inGallery: false,
+  },
+  DECK: {
+    id: 'DECK',
+    src: deckBalusters,
+    caption: 'Deck with black balusters',
+    alt: 'Wood deck railing with black metal balusters',
+    category: 'In progress',
+    inGallery: false,
+  },
+  GAIR: {
+    id: 'GAIR',
+    src: garageAerial,
+    caption: 'Detached garage framing, from above',
+    alt: 'Aerial view of a detached garage being framed in a back yard',
+    category: 'In progress',
+    inGallery: false,
+  },
+  CREW: {
+    id: 'CREW',
+    src: crewFraming,
+    caption: 'Our crew framing walls',
+    alt: 'Crew members in hard hats and safety vests measuring lumber inside new wall framing',
+    category: 'In progress',
+    inGallery: false,
+  },
+  ADD2: {
+    id: 'ADD2',
+    src: secondStoryWrapped,
+    caption: 'Second-story addition, framed and wrapped',
+    alt: 'Second story added on top of a brick house, wrapped and ready for siding, with a company yard sign in front',
+    category: 'Additions',
     inGallery: false,
   },
 } satisfies Record<string, Photo>;

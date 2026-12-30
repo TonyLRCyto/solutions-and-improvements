@@ -3900,3 +3900,165 @@ picture {
 .area-card--merged > .area-card__coverage {
   margin-bottom: 1.5rem;
 }
+
+/* ---------- City pages (service areas, 2026-12-15) ---------- */
+ul.city-buttons {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+}
+.city-buttons span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.95rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.city-note {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 600;
+  color: var(--blue);
+}
+.city-note svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+.job-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+}
+.job-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+}
+.job-card__ph {
+  margin: -1.5rem -1.5rem 0.25rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.job-card__ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.job-card__tag {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.job-card__tag--real {
+  background: var(--blue);
+  color: #fff;
+}
+.job-card h3 {
+  font-size: var(--fs-md);
+  line-height: 1.25;
+}
+.job-card dl {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.95rem;
+}
+.job-card dt {
+  margin-top: 0.6rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--blue);
+}
+.job-card dd {
+  margin: 0;
+  color: var(--text-muted);
+}
+.faq details {
+  border-bottom: 1px solid var(--line-strong);
+}
+.faq details:first-child {
+  border-top: 1px solid var(--line-strong);
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  min-height: 2.75rem;
+  font-weight: 650;
+  font-size: var(--fs-md);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  color: var(--red);
+  font-weight: 700;
+}
+.faq details[open] summary::after {
+  content: '–';
+}
+.faq details p {
+  padding-bottom: 1.1rem;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+.city-cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.area-card ul.city-cards li {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.city-cards a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.city-cards svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--red-700);
+}
+.city-cards p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+.photo-figure--crop .ph {
+  aspect-ratio: 4 / 3;
+}
+.photo-figure--crop .ph img {
+  height: 100%;
+  object-fit: cover;
+}
+.area-card ul.city-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
