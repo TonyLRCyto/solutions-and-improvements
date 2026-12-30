@@ -40,8 +40,8 @@ const visibleCities = cities.filter((c) => c.indexReady || IS_PREVIEW);
               {regionCities.length > 0 && (
                 <>
                   <h3 class="area-card__sub">Communities</h3>
-                  <ul class="city-cards">
-                    {regionCities.map((c) => <li><a href={c.path}>{c.name}, {c.state}<Icon name="arrow" /></a><p>{c.card}</p></li>)}
+                  <ul class="city-buttons city-buttons--grid">
+                    {regionCities.map((c) => <li><a href={c.path} aria-label={`${c.name}, ${c.state}`}>{c.name}<Icon name="arrow" /></a></li>)}
                   </ul>
                 </>
               )}

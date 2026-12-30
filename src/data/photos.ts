@@ -66,6 +66,10 @@ export interface Photo {
   /** Descriptive alternative text. */
   alt: string;
   category: PhotoCategory;
+  /** Where to keep the photo centered when a frame crops it (CSS object-position), e.g. '50% 35%'. */
+  focus?: string;
+  /** Same, for phones only (up to 47.5em wide). Falls back to focus. */
+  focusMobile?: string;
   /** Shown in the Projects gallery. Alternate crops of the same photo are not repeated there. */
   inGallery: boolean;
 }
@@ -81,6 +85,7 @@ export const photos = {
   },
   ADD: {
     id: 'ADD',
+    focus: '42% 50%',
     src: additionCrane,
     caption: 'Second-floor addition in progress',
     alt: 'Second-floor addition being framed on a two-story house, with roof trusses set and a crane on site',
@@ -97,6 +102,7 @@ export const photos = {
   },
   GB: {
     id: 'GB',
+    focus: '50% 72%',
     src: garageBefore,
     caption: 'The same garage after the fire, before the rebuild',
     alt: 'Burned remains of a detached garage and a vehicle, with charred framing and debris on the driveway',
@@ -113,6 +119,7 @@ export const photos = {
   },
   KQ: {
     id: 'KQ',
+    focus: '50% 62%',
     src: kitchenQuartz,
     caption: 'Kitchen remodel · Munster, IN',
     alt: 'Kitchen with a black quartz island, white cabinets, a stainless range hood and wood floors',
@@ -212,6 +219,7 @@ export const photos = {
   },
   KBI: {
     id: 'KBI',
+    focus: '50% 58%',
     src: kitchenBlackIsland,
     caption: 'Kitchen remodel',
     alt: 'Kitchen with white cabinets, a white island with a black stone top, pendant lights and light wood floors',
@@ -220,6 +228,7 @@ export const photos = {
   },
   BDV: {
     id: 'BDV',
+    focus: '50% 55%',
     src: bathDoubleVanity,
     caption: 'Bathroom remodel',
     alt: 'Bathroom with a gray double vanity, white subway tile and a walk-in tub',
@@ -228,6 +237,7 @@ export const photos = {
   },
   NHW: {
     id: 'NHW',
+    focus: '50% 35%',
     src: newHomeWrapped,
     caption: 'New home, framed and wrapped',
     alt: 'New single-story home framed and covered in house wrap, behind a temporary construction fence',
@@ -268,6 +278,7 @@ export const photos = {
   },
   ADD2: {
     id: 'ADD2',
+    focus: '50% 30%',
     src: secondStoryWrapped,
     caption: 'Second-story addition, framed and wrapped',
     alt: 'Second story added on top of a brick house, wrapped and ready for siding, with a company yard sign in front',
@@ -367,6 +378,7 @@ export const photos = {
   },
   BMT: {
     id: 'BMT',
+    focus: '50% 60%',
     src: bathMarble,
     caption: 'Bathroom remodel',
     alt: 'Small bathroom with marble-look shower tile, a window in the shower and a navy vanity',

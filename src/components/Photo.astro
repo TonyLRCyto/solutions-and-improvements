@@ -12,6 +12,8 @@ interface Props {
 }
 const { photo, sizes, widths = [360, 480, 640, 800, 1000, 1280, 1600], priority = false, class: cls, alt } = Astro.props;
 const usable = widths.filter((w) => w <= photo.src.width);
+// Focus point for frames that crop the photo (object-fit: cover). Mobile can differ from desktop.
+const focusStyle = [photo.focus && `--focus:${photo.focus}`, photo.focusMobile && `--focus-m:${photo.focusMobile}`].filter(Boolean).join(';') || undefined;
 ---
 <Picture
   src={photo.src}
@@ -25,4 +27,5 @@ const usable = widths.filter((w) => w <= photo.src.width);
   decoding={priority ? 'sync' : 'async'}
   fetchpriority={priority ? 'high' : undefined}
   class={cls}
+  style={focusStyle}
 />
